@@ -46,7 +46,7 @@ public class EventsApiController(IEventService guide, ICampService camps, UserMa
 
             var campName = ResolveCampName(e.CampId, campsById);
 
-            foreach (var occurrenceStart in e.GetOccurrenceInstants())
+            foreach (var occurrenceStart in gateOpeningDate.HasValue && tz != null ? e.GetOccurrenceInstants(gateOpeningDate.Value, tz) : (IReadOnlyList<Instant>)[e.StartAt])
             {
                 var eventDayOffset = ComputeDayOffset(occurrenceStart, gateOpeningDate, tz);
                 if (day.HasValue && eventDayOffset != day.Value) continue;
